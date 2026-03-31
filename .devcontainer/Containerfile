@@ -1,0 +1,39 @@
+# Use the latest Ubuntu LTS version
+FROM ubuntu:latest
+
+# Install requirements
+RUN apt-get update && apt-get install -y --no-install-recommends \
+  # For init-firewall.sh
+  aggregate \
+  ca-certificates \
+  curl \
+  dnsutils \
+  iproute2 \
+  ipset \
+  iptables \
+  jq \
+  sudo \
+  # Tools
+  git \
+  less \
+  man-db \
+  nano \
+  ripgrep \
+  unzip \
+  vim \
+  && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Install latest versions of uv and Claude Code (as non-root user)
+USER ubuntu
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+RUN curl -fsSL https://claude.ai/install.sh | bash
+USER root
+
+# Copy and set up firewall script
+COPY init-firewall.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/init-firewall.sh && \
+  echo "ubuntu ALL=(root) NOPASSWD: /usr/local/bin/init-firewall.sh" > /etc/sudoers.d/init-firewall && \
+  chmod 0440 /etc/sudoers.d/init-firewall
+
+# Run as non-root
+USER ubuntu
