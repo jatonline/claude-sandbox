@@ -1,35 +1,16 @@
 {
     "name": "claude-code-sandbox",
-    "build": {
-        "dockerfile": "Containerfile"
-    },
-    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+    // The sandbox is defined in docker-compose.yml, which contains further
+    // explanation about how to modify the sandbox.
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "workspace", // As defined in docker-compose.yml
     "workspaceFolder": "/workspace",
-    "mounts": [
-        // Persist session data across devcontainer rebuilds
-        "source=devcontainer-claude-config-${devcontainerId},target=/home/ubuntu/.claude,type=volume",
-        // Make .devcontainer read-only
-        "source=${localWorkspaceFolder}/.devcontainer,target=/workspace/.devcontainer,type=bind,readonly"
-    ],
     "customizations": {
         "vscode": {
             "extensions": [
-                "anthropic.claude-code"
+                "anthropic.claude-code",
+                "ms-python.python"
             ]
         }
-    },
-    "containerEnv": {
-        "DATABASE_URL": "postgresql://dummy:dummy@localhost/devdb",
-        "ENVIRONMENT": "sandbox"
-    },
-    //
-    // Firewall to mitigate data exfiltration
-    //
-    "runArgs": [
-        // Capabilities required for the firewall
-        "--cap-add=NET_ADMIN",
-        "--cap-add=NET_RAW"
-    ],
-    "postStartCommand": "sudo /usr/local/bin/init-firewall.sh",
-    "waitFor": "postStartCommand"
+    }
 }

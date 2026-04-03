@@ -1,0 +1,12 @@
+# Claude Code
+platform.claude.com
+api.anthropic.com
+
+# VS Code plugins
+vscode.blob.core.windows.net
+update.code.visualstudio.com
+marketplace.visualstudio.com
+
+# PyPI packages
+pypi.org
+files.pythonhosted.org

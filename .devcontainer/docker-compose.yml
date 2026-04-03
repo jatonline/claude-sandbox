@@ -1,0 +1,41 @@
+services:
+  workspace:
+    # The workspace service is where you do your work in VS Code. The
+    # dependencies that it has installed can be modified in workspace/Dockerfile.
+    # It does not have a direct connection to the internet and needs to use the
+    # proxy server. Certain workspace directories can be mounted read-only, over
+    # the top of the read-write workspace mount.
+    build: workspace
+    environment:
+      http_proxy: proxy:8888
+      https_proxy: proxy:8888
+    networks:
+      - internal
+    volumes:
+      # Persist claude login and history
+      - claude-config:/home/ubuntu/.claude
+      # Workspace
+      - ..:/workspace
+      # Make sensitive directories read-only
+      - ../.devcontainer:/workspace/.devcontainer:ro
+      - ../.git:/workspace/.git:ro
+
+  proxy:
+    # The proxy server has access to both the workspace and the internet. It
+    # denies the workspace access to all domains by default. Add domains to the
+    # proxy/allowed-domains list if you want to allow them. Take care not to
+    # make the allow list too open.
+    build: proxy
+    networks:
+      - internal
+      - external
+    volumes:
+      - ./proxy/allowed-domains:/etc/tinyproxy/allowed-domains:ro
+
+networks:
+  internal:
+    internal: true
+  external: {}
+
+volumes:
+  claude-config:
