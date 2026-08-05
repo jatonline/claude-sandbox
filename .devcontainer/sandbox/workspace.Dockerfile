@@ -1,3 +1,7 @@
+# Our workspace contains a minimal Ubuntu install, plus uv (with Python
+# pre-installed) and Claude Code CLI. The VS Code plugin for Claude Code is
+# installed via `devcontainer.json`.
+
 # Use the latest Ubuntu LTS version
 FROM ubuntu:latest
 

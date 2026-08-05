@@ -1,3 +1,9 @@
+# Defines the sandbox workspace and the proxy server to restrict its access to
+# the network.
+#
+# Sensitive directories can be made read-only (e.g. the .git directory or the
+# .devcontainer configuration).
+
 services:
   workspace:
     # The workspace service is where you do your work in VS Code. The
@@ -5,7 +11,8 @@ services:
     # It does not have a direct connection to the internet and needs to use the
     # proxy server. Certain workspace directories can be mounted read-only, over
     # the top of the read-write workspace mount.
-    build: workspace
+    build:
+      dockerfile: workspace.Dockerfile
     environment:
       http_proxy: http://proxy:8888
       https_proxy: http://proxy:8888
@@ -15,22 +22,26 @@ services:
       # Persist claude login and history
       - claude-config:/home/ubuntu/.claude
       # Workspace
-      - ..:/workspace
-      # Make sensitive directories read-only
-      - ../.devcontainer:/workspace/.devcontainer:ro
-      - ../.git:/workspace/.git:ro
+      - ../..:/workspace
+      # Make directories read-only: provide the relative path to the directory
+      # on the local machine (using ../../ to reach the workspace directory) and
+      # the absolute path to the directory in the sandbox (using /workspace/),
+      # marking the mount as read-only (using :ro).
+      - ../../.git:/workspace/.git:ro
+      - ../../.devcontainer:/workspace/.devcontainer:ro
 
   proxy:
     # The proxy server has access to both the workspace and the internet. It
     # denies the workspace access to all domains by default. Add domains to the
     # proxy/allowed-domains list if you want to allow them. Take care not to
     # make the allow list too open.
-    build: proxy
+    build:
+      dockerfile: proxy.Dockerfile
     networks:
       - internal
       - external
     volumes:
-      - ./proxy/allowed-domains:/etc/tinyproxy/allowed-domains:ro
+      - ../allowed-domains:/etc/tinyproxy/allowed-domains:ro
 
 networks:
   internal:

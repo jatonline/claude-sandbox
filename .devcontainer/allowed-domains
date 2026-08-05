@@ -1,0 +1,18 @@
+# Only URLs on the following domains will be allowed through the proxy server.
+# See README for more information.
+#
+# Take care when adding additional domains, as this increases the probability
+# that data exfiltration is possible.
+
+# Claude Code
+platform.claude.com
+api.anthropic.com
+
+# VS Code plugins
+vscode.blob.core.windows.net
+update.code.visualstudio.com
+marketplace.visualstudio.com
+
+# PyPI packages
+pypi.org
+files.pythonhosted.org

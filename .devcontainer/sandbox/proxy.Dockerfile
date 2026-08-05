@@ -1,3 +1,7 @@
+# TinyProxy is used to restrict access to URLs outside of the sandbox. Edit the
+# `allowed-domains` file in the `.devcontainer` directory to control which URLs
+# are accessible.
+
 # Use the latest Ubuntu LTS version
 FROM ubuntu:latest
 
