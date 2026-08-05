@@ -1,8 +1,8 @@
 # Defines the sandbox workspace and the proxy server to restrict its access to
 # the network.
 #
-# Sensitive directories can be made read-only (e.g. the .git directory or the
-# .devcontainer configuration).
+# Sensitive directories can be made read-only (e.g. the .git directory) or
+# inaccessible (e.g. the .devcontainer configuration).
 
 services:
   workspace:
@@ -28,7 +28,11 @@ services:
       # the absolute path to the directory in the sandbox (using /workspace/),
       # marking the mount as read-only (using :ro).
       - ../../.git:/workspace/.git:ro
-      - ../../.devcontainer:/workspace/.devcontainer:ro
+    tmpfs:
+      # Make directories inaccessible: provide the absolute path to the
+      # directory in the sandbox (using /workspace/) for a blank temporary
+      # filesystem, marking this as read-only (using :ro).
+      - /workspace/.devcontainer:ro
 
   proxy:
     # The proxy server has access to both the workspace and the internet. It
