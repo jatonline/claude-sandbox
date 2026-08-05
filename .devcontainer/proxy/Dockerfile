@@ -8,13 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Simple config that default blocks everything, unless you override
 # /etc/tinyproxy/allow-domains
-RUN cat <<'EOF' > /etc/tinyproxy/tinyproxy.conf
-Port 8888
-Allow 0.0.0.0/0
-FilterURLs On
-Filter "/etc/tinyproxy/allowed-domains"
-FilterDefaultDeny Yes
-EOF
+RUN echo "Port 8888\nAllow 0.0.0.0/0\nFilterURLs On\nFilter \"/etc/tinyproxy/allowed-domains\"\nFilterDefaultDeny Yes" > /etc/tinyproxy/tinyproxy.conf
 
 RUN touch /etc/tinyproxy/allowed-domains
 
