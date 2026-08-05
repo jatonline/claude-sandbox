@@ -7,8 +7,8 @@ services:
     # the top of the read-write workspace mount.
     build: workspace
     environment:
-      http_proxy: proxy:8888
-      https_proxy: proxy:8888
+      http_proxy: http://proxy:8888
+      https_proxy: http://proxy:8888
     networks:
       - internal
     volumes:
