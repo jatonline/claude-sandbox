@@ -1,13 +1,13 @@
 // Defines a sandbox for Claude Code. See README for more information.
 //
-// The sandbox is defined in sandbox/docker-compose.yml and the Dockerfiles in
-// the same directory. They contain further explanation about how to modify the
-// sandbox.
+// The sandbox is defined in sandbox/docker-compose.yml and the Dockerfiles
+// within the sandbox/ subdirectories. They contain further explanation about
+// how to modify the sandbox.
 {
     "name": "claude-code-sandbox",
     "dockerComposeFile": "sandbox/docker-compose.yml",
     "service": "workspace", // As defined in docker-compose.yml
-    "workspaceFolder": "/workspace",
+    "workspaceFolder": "/sandbox",
     "customizations": {
         "vscode": {
             "extensions": [

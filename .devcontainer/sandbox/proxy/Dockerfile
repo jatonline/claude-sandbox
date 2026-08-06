@@ -7,11 +7,11 @@ FROM ubuntu:latest
 
 # Install dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
-  tinyproxy \
+    tinyproxy \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Simple config that default blocks everything, unless you override
-# /etc/tinyproxy/allow-domains
+# Simple config that default blocks everything except domains specified in
+# /etc/tinyproxy/allowed-domains
 RUN echo "Port 8888\nAllow 0.0.0.0/0\nFilterURLs On\nFilter \"/etc/tinyproxy/allowed-domains\"\nFilterDefaultDeny Yes" > /etc/tinyproxy/tinyproxy.conf
 
 RUN touch /etc/tinyproxy/allowed-domains

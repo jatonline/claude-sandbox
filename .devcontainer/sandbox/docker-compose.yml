@@ -11,8 +11,7 @@ services:
     # It does not have a direct connection to the internet and needs to use the
     # proxy server. Certain workspace directories can be mounted read-only, over
     # the top of the read-write workspace mount.
-    build:
-      dockerfile: workspace.Dockerfile
+    build: workspace
     environment:
       http_proxy: http://proxy:8888
       https_proxy: http://proxy:8888
@@ -22,30 +21,29 @@ services:
       # Persist claude login and history
       - claude-config:/home/ubuntu/.claude
       # Workspace
-      - ../..:/workspace
+      - ../..:/sandbox
       # Make directories read-only: provide the relative path to the directory
-      # on the local machine (using ../../ to reach the workspace directory) and
-      # the absolute path to the directory in the sandbox (using /workspace/),
+      # on the local machine (using ../../ to reach the sandbox directory) and
+      # the absolute path to the directory in the sandbox (using /sandbox/),
       # marking the mount as read-only (using :ro).
-      - ../../.git:/workspace/.git:ro
+      - ../../.git:/sandbox/.git:ro
     tmpfs:
       # Make directories inaccessible: provide the absolute path to the
-      # directory in the sandbox (using /workspace/) for a blank temporary
+      # directory in the sandbox (using /sandbox/) for a blank temporary
       # filesystem, marking this as read-only (using :ro).
-      - /workspace/.devcontainer:ro
+      - /sandbox/.devcontainer/:ro
 
   proxy:
     # The proxy server has access to both the workspace and the internet. It
     # denies the workspace access to all domains by default. Add domains to the
-    # proxy/allowed-domains list if you want to allow them. Take care not to
-    # make the allow list too open.
-    build:
-      dockerfile: proxy.Dockerfile
+    # allowed-domains list if you want to allow them. Take care not to make the
+    # allow list too open.
+    build: proxy
     networks:
       - internal
       - external
     volumes:
-      - ../allowed-domains:/etc/tinyproxy/allowed-domains:ro
+      - ./allowed-domains:/etc/tinyproxy/allowed-domains:ro
 
 networks:
   internal:
