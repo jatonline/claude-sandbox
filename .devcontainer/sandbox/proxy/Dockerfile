@@ -6,7 +6,8 @@
 FROM ubuntu:latest
 
 # Install dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     tinyproxy \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
 

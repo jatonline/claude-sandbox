@@ -6,7 +6,8 @@
 FROM ubuntu:latest
 
 # Install dependencies and tools
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     git \
