@@ -32,6 +32,8 @@ services:
       # directory in the sandbox (using /sandbox/) for a blank temporary
       # filesystem, marking this as read-only (using :ro).
       - /sandbox/.devcontainer/:ro
+    depends_on:
+      - proxy
 
   proxy:
     # The proxy server has access to both the workspace and the internet. It
