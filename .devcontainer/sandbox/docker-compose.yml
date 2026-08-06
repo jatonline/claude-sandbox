@@ -26,12 +26,12 @@ services:
       # on the local machine (using ../../ to reach the sandbox directory) and
       # the absolute path to the directory in the sandbox (using /sandbox/),
       # marking the mount as read-only (using :ro).
+      - ../../.devcontainer:/sandbox/.devcontainer:ro
       - ../../.git:/sandbox/.git:ro
     tmpfs:
       # Make directories inaccessible: provide the absolute path to the
       # directory in the sandbox (using /sandbox/) for a blank temporary
       # filesystem, marking this as read-only (using :ro).
-      - /sandbox/.devcontainer/:ro
     depends_on:
       - proxy
 
