@@ -32,6 +32,7 @@ services:
       # Make directories inaccessible: provide the absolute path to the
       # directory in the sandbox (using /sandbox/) for a blank temporary
       # filesystem, marking this as read-only (using :ro).
+      - /sandbox/secret_data/:ro
     depends_on:
       - proxy
 

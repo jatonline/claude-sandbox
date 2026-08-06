@@ -1,0 +1,1 @@
+This file should be neither visible nor readable from the sandbox.
